@@ -12,23 +12,26 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // ── Integrate your email provider here ──────────────────────────────
-    // Option 1: Resend
-    // import { Resend } from "resend";
-    // const resend = new Resend(process.env.RESEND_API_KEY);
-    // await resend.emails.send({
-    //   from: "Portfolio <portfolio@yourdomain.com>",
-    //   to: "gauravsinghrajput5600@gmail.com",
-    //   subject: `Portfolio contact: ${subject || "No subject"}`,
-    //   text: `From: ${name} (${email})\n\n${message}`,
-    // });
+    const formSubmitRes = await fetch(
+      "https://formsubmit.co/ajax/gauravsinghrajput5600@gmail.com",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          _subject: `Portfolio contact: ${subject || "No subject"}`,
+          message,
+        }),
+      }
+    );
 
-    // Option 2: Nodemailer via SMTP
-    // const transporter = nodemailer.createTransport({ ... });
-    // await transporter.sendMail({ ... });
-
-    // For now, log and return success
-    console.log("Contact form submission:", { name, email, subject, message });
+    if (!formSubmitRes.ok) {
+      throw new Error("FormSubmit request failed");
+    }
 
     return NextResponse.json(
       { success: true, message: "Message received! I'll be in touch soon." },

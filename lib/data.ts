@@ -6,7 +6,7 @@ export const personalInfo = {
   phone: "+91 70683 04402",
   location: "Noida, India",
   linkedin: "https://linkedin.com/in/gaurav-singh-a777b3302",
-  github: "https://github.com",
+  github: "https://github.com/Gaurav-singh192?tab=repositories",
   resumeUrl: "/Gaurav_Singh_Resume.pdf",
   education: "B.Tech IT · CCSU, Meerut",
   cgpa: "7.4 / 10",
@@ -91,7 +91,7 @@ export const projects = [
     featured: true,
     accentColor: "blue",
     github: "#",
-    live: "#",
+    live: "https://varanasivibes.com",
     inProgress: false,
   },
   {
@@ -135,6 +135,20 @@ export const projects = [
     github: "#",
     live: null,
     inProgress: true,
+  },
+  {
+    id: "tours-travels",
+    icon: "🧳",
+    title: "Tours & Travels Website",
+    desc: "Heritage tourism platform showcasing Varanasi tour packages, guided experiences, and travel booking — built with a responsive, content-first design tailored for a travel & hospitality audience.",
+    tech: ["React.js", "Tailwind CSS", "Vercel"],
+    badges: ["Heritage Tourism", "Responsive Design"],
+    badgeColor: "green",
+    featured: false,
+    accentColor: "purple",
+    github: "#",
+    live: "https://varanasiheritagetourandtravels.com",
+    inProgress: false,
   },
 ];
 
